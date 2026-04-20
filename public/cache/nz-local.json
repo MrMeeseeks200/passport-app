@@ -1,0 +1,16 @@
+{
+  "data": {
+    "passport": "NZ",
+    "colors": {
+      "green": "AD,AE,AG,AI,AL,AM,AO,AR,AT,AU,AW,BA,BB,BE,BG,BM,BN,BO,BR,BS,BW,BY,BZ,CH,CL,CN,CO,CR,CW,CY,CZ,DE,DK,DM,DO,EC,EE,ES,FI,FJ,FM,FR,GD,GE,GM,GP,GR,GT,GY,HK,HN,HR,HT,HU,IE,IS,IT,JM,JP,KG,KI,KR,KY,KZ,LC,LI,LS,LT,LU,LV,MA,MC,MD,ME,MF,MK,MN,MO,MQ,MS,MT,MU,MX,MY,NL,NO,OM,PA,PE,PH,PL,PS,PT,PY,RO,RS,RW,SE,SG,SI,SK,SM,SR,SV,SX,SZ,TC,TH,TJ,TN,TR,TW,UA,UY,UZ,VA,VC,VE,VG,VU,XK,ZA,ZM",
+      "blue": "AF,AZ,BD,BF,BH,BI,BJ,BT,CD,CU,CV,DJ,EG,ET,GA,GN,GQ,GW,ID,IN,IQ,IR,JO,KH,KM,KW,LA,LB,LR,LY,MG,MH,MM,MR,MV,MW,MZ,NA,NG,NP,PG,PK,PW,QA,SA,SB,SL,SN,SS,ST,SY,TD,TG,TL,TO,TT,TV,TZ,UG,VN,WS,ZW",
+      "yellow": "CA,CI,GB,IL,KE,KN,LK,SC,US",
+      "red": "CF,CG,CM,DZ,ER,GH,KP,ML,NE,NI,NR,NZ,RU,SD,SO,TM,YE"
+    }
+  },
+  "meta": {
+    "version": "2.0",
+    "language": "en",
+    "generated_at": "2026-04-20T21:10:26+00:00"
+  }
+}
