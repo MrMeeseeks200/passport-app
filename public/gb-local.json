@@ -1,0 +1,16 @@
+{
+    "data": {
+        "passport": "GB",
+        "colors": {
+            "green": "AD,AE,AG,AI,AL,AM,AO,AR,AT,AW,BA,BB,BE,BG,BM,BN,BO,BR,BS,BW,BY,BZ,CH,CL,CN,CO,CR,CV,CW,CY,CZ,DE,DK,DM,DO,EC,EE,ES,FI,FJ,FM,FR,GD,GE,GM,GP,GR,GT,GY,HK,HR,HT,HU,IE,IS,IT,JM,JP,KG,KI,KR,KY,KZ,LC,LI,LS,LT,LU,LV,MA,MC,MD,ME,MF,MH,MK,MN,MO,MQ,MS,MT,MU,MX,MY,NI,NL,NO,PA,PE,PH,PL,PS,PT,PY,RO,RS,RW,SE,SG,SI,SK,SM,SN,SR,ST,SV,SX,SZ,TC,TH,TN,TR,TT,TW,UA,UY,UZ,VA,VC,VE,VG,VN,VU,XK,ZA,ZM",
+            "blue": "AF,AU,AZ,BD,BF,BH,BI,BJ,BT,CD,CU,DJ,EG,ET,GA,GN,GQ,GW,ID,IN,IQ,JO,KH,KM,KW,LA,LB,LY,MG,MM,MR,MV,MW,NA,NG,NP,OM,PG,PK,PW,QA,SA,SB,SL,SS,SY,TD,TG,TJ,TL,TO,TV,TZ,UG,WS,ZW",
+            "yellow": "CA,CI,IL,KE,KN,LK,MZ,NZ,SC,US",
+            "red": "CF,CG,CM,DZ,ER,GB,GH,HN,IR,KP,LR,ML,NE,NR,RU,SD,SO,TM,YE"
+        }
+    },
+    "meta": {
+        "version": "2.0",
+        "language": "en",
+        "generated_at": "2026-04-20T20:02:27+00:00"
+    }
+}

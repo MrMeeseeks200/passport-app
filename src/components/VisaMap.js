@@ -1,0 +1,128 @@
+import React, { useEffect, useState } from 'react';
+import styles from './VisaMap.module.css';
+import { COLOR_MAP, getCombinedStrength } from '../utils/dataLoader';
+
+export function VisaMap({ passportDataList, destinations, hoveredCountry, onHoverCountry, onSelectCountry, selectedPassports, passportList }) {
+  const [mapData, setMapData] = useState(null);
+  const [nameToCode, setNameToCode] = useState({});
+
+  useEffect(() => {
+    // Create mapping from country name to ISO code
+    const mapping = {};
+    destinations.forEach(dest => {
+      mapping[dest.name] = dest.iso_alpha2;
+    });
+    setNameToCode(mapping);
+    console.log(`Created ${Object.keys(mapping).length} country name mappings`);
+  }, [destinations]);
+
+  useEffect(() => {
+    // Fetch world GeoJSON
+    fetch('https://raw.githubusercontent.com/python-visualization/folium/master/examples/data/world-countries.json')
+      .then(res => res.json())
+      .then(data => {
+        console.log(`✓ Loaded map data with ${data.features.length} countries`);
+        setMapData(data);
+      })
+      .catch(err => console.error('Failed to load map data:', err));
+  }, []);
+
+  const getCountryColor = (countryCode) => {
+    if (!countryCode || passportDataList.length === 0) return '#e0e0e0';
+
+    const strengths = passportDataList.map(data => {
+      if (!data || !data.colors) return null;
+      
+      // Check each color category for this country
+      for (const [color, countries] of Object.entries(data.colors)) {
+        const countrySet = new Set(countries.split(',').map(c => c.trim().toUpperCase()));
+        if (countrySet.has(countryCode)) {
+          return color === 'blue' ? 'orange' : color;
+        }
+      }
+      return null;
+    });
+
+    const combined = getCombinedStrength(strengths);
+    return combined ? COLOR_MAP[combined] : '#e0e0e0';
+  };
+
+  const handleCountryClick = (countryCode) => {
+    if (countryCode) {
+      onSelectCountry(countryCode);
+    }
+  };
+
+  if (!mapData) {
+    return <div className={styles.mapContainer}>Loading map...</div>;
+  }
+
+  console.log(`Rendering map with ${passportDataList.length} passports selected`);
+
+  return (
+    <div className={styles.mapContainer}>
+      <svg viewBox="0 0 960 600" className={styles.map}>
+        {mapData.features.map((feature, idx) => {
+          // Get country name from GeoJSON properties
+          const countryName = feature.properties?.name;
+          
+          // Look up the ISO code from our mapping
+          const countryCode = countryName ? nameToCode[countryName] : null;
+          
+          // Determine color - prioritize blue for passport countries
+          let color = '#d0d0d0'; // Default grey for unknown countries
+          
+          if (countryCode && selectedPassports.includes(countryCode)) {
+            // Passport countries are always blue
+            color = '#3b82f6';
+          } else if (countryCode && passportDataList.length > 0) {
+            // Otherwise, calculate based on visa strength
+            color = getCountryColor(countryCode);
+          }
+          
+          const isHovered = hoveredCountry === countryCode;
+
+          return (
+            <g key={idx}>
+              {feature.geometry.type === 'Polygon' && (
+                <polygon
+                  points={feature.geometry.coordinates[0]
+                    .map(coord => `${(coord[0] + 180) * 960 / 360},${(90 - coord[1]) * 600 / 180}`)
+                    .join(' ')}
+                  fill={color}
+                  stroke={selectedPassports.includes(countryCode) ? '#1e40af' : '#999'}
+                  strokeWidth={isHovered ? 2 : 0.5}
+                  className={styles.country}
+                  onMouseEnter={() => countryCode && onHoverCountry(countryCode)}
+                  onMouseLeave={() => onHoverCountry(null)}
+                  onClick={() => handleCountryClick(countryCode)}
+                  opacity={isHovered ? 1 : 0.8}
+                />
+              )}
+              {feature.geometry.type === 'MultiPolygon' && (
+                feature.geometry.coordinates.map((polygon, pidx) => (
+                  <polygon
+                    key={`${idx}-${pidx}`}
+                    points={polygon[0]
+                      .map(coord => `${(coord[0] + 180) * 960 / 360},${(90 - coord[1]) * 600 / 180}`)
+                      .join(' ')}
+                    fill={color}
+                    stroke={selectedPassports.includes(countryCode) ? '#1e40af' : '#999'}
+                    strokeWidth={isHovered ? 2 : 0.5}
+                    className={styles.country}
+                    onMouseEnter={() => countryCode && onHoverCountry(countryCode)}
+                    onMouseLeave={() => onHoverCountry(null)}
+                    onClick={() => handleCountryClick(countryCode)}
+                    opacity={isHovered ? 1 : 0.8}
+                  />
+                ))
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+export default VisaMap;
